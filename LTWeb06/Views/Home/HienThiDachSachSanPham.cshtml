@@ -1,0 +1,33 @@
+﻿@model LTWeb06.ViewModels.SanPham_Loai_ViewModels
+@{
+    ViewBag.Title = "HienThiDachSachSanPham";
+}
+
+<div class="container">
+    <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+    <div class="card-container">
+        <div>
+            <h3>Danh sach loai</h3>
+            <ul>
+                @foreach (var item in Model.loais)
+                { 
+                    <li><a href="/Home/HienThiDachSachSanPham?maLoai=@item.MaLoai">@item.TenLoai</a></li>
+                }
+            </ul>
+        </div>
+        @foreach (var item in  Model.sanPhams)
+            {
+                <div class="card">
+                        <div class="card-img-container">
+                            <img src="@item.Hinh" alt="Sản phẩm 1" class="card-img" />
+                        </div>
+                    <div class="card-content">
+                        <h3 class="card-title">@item.TenSanPham</h3>
+                        <p class="card-text">Giá: @item.Gia</p>
+                        <a href="/Home/ChiTietSanPham?m"
+                    </div>
+                </div>
+            }
+</div>
+</div>
+
